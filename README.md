@@ -2,113 +2,82 @@
 
 > **Safety reminder:** A reading aid, not medical advice. Always confirm with your pharmacist or doctor.
 
-A full-stack prescription reading aid that uses **Google Gemini Vision** to extract structured instructions in both **plain English** and **plain Urdu (اردو)**, plays them aloud via **in-memory TTS**, checks for **allergies & drug interactions**, and stores each user's scans privately in **Supabase**.
+All-in-one **Next.js (App Router) + TypeScript + Tailwind CSS + Supabase** application that deploys directly as a single project on **Vercel** with zero separate backend server or CORS configuration.
 
 ## Tech Stack
 
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS (deployable on Vercel)
-- **Backend / AI Service:** Python, FastAPI, Google Gemini Vision API (`google-genai`), `gTTS`
-- **Database, Auth & Storage:** Supabase (Email/Password Auth, PostgreSQL with RLS, private `prescriptions` bucket scoped to `{user_id}/*`)
+- **Framework:** Next.js 15 (App Router), TypeScript, Tailwind CSS
+- **AI Extraction:** Google Gemini Vision (`@google/genai` + `zod` validation)
+- **Database, Auth & Storage:** Supabase (`@supabase/ssr`, Email/Password Auth, PostgreSQL with RLS, private `prescriptions` Storage bucket scoped to `{user_id}/*`)
+- **Read-Aloud (TTS):** Dual-language English (`en`) & Urdu (`ur`) MP3 streaming via `POST /api/tts`
 
 ## Project Structure
 
 ```text
 Prescription_Analyzer/
+├── .env.example
 ├── .gitignore
-├── README.md
+├── next.config.ts
+├── package.json
+├── tsconfig.json
 ├── supabase/
-│   └── schema.sql                  # Module 1: Tables, RLS, private bucket & policies
-├── backend/
-│   ├── .env.example
-│   ├── requirements.txt
-│   ├── main.py                     # Module 2: FastAPI app, CORS, /health
-│   ├── config.py                   # Module 2: Settings via pydantic-settings
-│   ├── schemas.py                  # Module 2: Strict Pydantic models
-│   ├── auth.py                     # Module 2: Supabase JWT verification dependency
-│   ├── data/
-│   │   └── interactions.json       # Module 6: Aliases & interaction rules
-│   ├── routers/
-│   │   ├── analyze.py              # Module 3: POST /api/analyze
-│   │   ├── history.py              # Module 4: GET/DELETE /api/prescriptions
-│   │   ├── tts.py                  # Module 5: POST /api/tts
-│   │   ├── safety.py               # Module 6: POST /api/check-safety
-│   │   └── allergies.py            # CRUD: GET/POST/DELETE /api/allergies
-│   └── services/
-│       ├── gemini_vision.py        # Gemini Vision structured JSON extraction
-│       ├── supabase_service.py     # Storage upload, signed URLs, DB CRUD
-│       ├── tts_service.py          # In-memory MP3 synthesis (en & ur)
-│       └── safety_service.py       # Allergy, duplicate & interaction checks
-└── frontend/
-    ├── .env.example
-    ├── package.json
-    ├── tsconfig.json
-    ├── next.config.ts
-    ├── postcss.config.mjs
-    ├── app/
-    │   ├── layout.tsx
-    │   ├── globals.css
-    │   ├── page.tsx                # Scan Page (/)
-    │   ├── login/page.tsx          # Auth Login (/login)
-    │   ├── signup/page.tsx         # Auth Signup (/signup)
-    │   ├── results/[id]/page.tsx   # Result Page (/results/[id])
-    │   ├── listen/[id]/page.tsx    # Listen / Translation View (/listen/[id])
-    │   ├── reminders/[id]/page.tsx # Dose Reminders Page (/reminders/[id])
-    │   └── history/page.tsx        # History Page (/history)
+│   └── schema.sql                       # Tables, RLS policies & private storage bucket
+└── src/
+    ├── middleware.ts                    # Supabase SSR session refresh
+    ├── data/
+    │   └── interactions.json            # Drug aliases & interaction rules
+    ├── lib/
+    │   ├── api.ts                       # Typed client calling relative /api/* paths
+    │   ├── gemini.ts                    # Gemini Vision + Zod extraction
+    │   ├── safety.ts                    # Allergy, duplicate & interaction checks
+    │   ├── types.ts                     # Shared TypeScript interfaces
+    │   └── supabase/
+    │       ├── client.ts                # Browser Supabase client (@supabase/ssr)
+    │       └── server.ts                # Cookie-backed server & storage clients
     ├── components/
-    │   ├── Navbar.tsx
-    │   ├── SafetyBanner.tsx
+    │   ├── AudioPlayer.tsx
     │   ├── ConfidenceBadge.tsx
     │   ├── MedicineCard.tsx
-    │   ├── AudioPlayer.tsx
-    │   └── ProtectedRoute.tsx
-    └── lib/
-        ├── supabase.ts
-        ├── api.ts
-        └── types.ts
+    │   ├── Navbar.tsx
+    │   ├── ProtectedRoute.tsx
+    │   └── SafetyBanner.tsx
+    └── app/
+        ├── globals.css
+        ├── layout.tsx
+        ├── page.tsx                     # Scan / Upload & Saved Allergies (/)
+        ├── login/page.tsx               # Auth Login (/login)
+        ├── signup/page.tsx              # Auth Signup (/signup)
+        ├── results/[id]/page.tsx        # Results, Badges & Inline Listen (/results/[id])
+        ├── listen/[id]/page.tsx         # Dual-Language Listen & Translate (/listen/[id])
+        ├── reminders/[id]/page.tsx      # Dose Reminders & Progress (/reminders/[id])
+        ├── history/page.tsx             # Private History Portal (/history)
+        └── api/
+            ├── analyze/route.ts         # POST /api/analyze
+            ├── prescriptions/route.ts   # GET /api/prescriptions
+            ├── prescriptions/[id]/route.ts # GET & DELETE /api/prescriptions/[id]
+            ├── tts/route.ts             # POST /api/tts
+            ├── check-safety/route.ts    # POST /api/check-safety
+            ├── allergies/route.ts       # GET & POST /api/allergies
+            ├── allergies/[id]/route.ts  # DELETE /api/allergies/[id]
+            ├── config-status/route.ts   # GET /api/config-status
+            └── health/route.ts          # GET /api/health
 ```
 
-## Setup
+## Setup & Deployment
 
-### 1. Supabase (Module 1)
-1. Create a Supabase project and enable **Email + Password** under **Authentication → Providers**.
-2. Open the **SQL Editor** and run `supabase/schema.sql`. This creates:
-   - `prescriptions`, `medicines`, and `user_allergies` tables with RLS (`auth.uid() = user_id`)
-   - Private Storage bucket `prescriptions` with folder-scoped policies (`{auth.uid()}/*`)
+### 1. Supabase Setup
+1. Open your Supabase project → **SQL Editor → New query**, paste [schema.sql](supabase/schema.sql), and click **Run**.
+2. Under **Authentication → Providers**, ensure **Email** is enabled.
 
-### 2. Environment Variables (Single Root `.env`)
+### 2. Local Development
 ```bash
-cp .env.example .env   # Fill in GEMINI_API_KEY, SUPABASE_*, NEXT_PUBLIC_SUPABASE_*
-```
-
-### 3. Backend (Modules 2–6)
-```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-
-Interactive OpenAPI docs: `http://localhost:8000/docs`
-
-### 4. Frontend (Module 7)
-```bash
-cd frontend
+cp .env.example .env   # Fill in GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
 npm install
 npm run dev
 ```
-
 Open `http://localhost:3000`.
 
-## API Endpoints
-
-| Method | Path | Auth | Description |
-|--------|------|------|-------------|
-| `GET` | `/health` | No | Health check (`{"status": "ok"}`) |
-| `POST` | `/api/analyze` | Bearer JWT | Upload prescription image (JPEG/PNG/WEBP, max 10 MB), extract EN/UR JSON, store privately, return signed URL |
-| `GET` | `/api/prescriptions` | Bearer JWT | List user's prescriptions (newest first) with fresh signed URLs |
-| `GET` | `/api/prescriptions/{id}` | Bearer JWT | Fetch a single prescription with fresh signed URL |
-| `DELETE` | `/api/prescriptions/{id}` | Bearer JWT | Delete prescription record and its Storage image |
-| `POST` | `/api/tts` | No | Generate in-memory MP3 (`audio/mpeg`) for `en` or `ur` |
-| `POST` | `/api/check-safety` | Bearer JWT | Check medicines against saved allergies, duplicate ingredients, and `interactions.json` |
-| `GET/POST/DELETE` | `/api/allergies` | Bearer JWT | Manage saved user allergens |
+### 3. Deploy as One Project on Vercel
+1. Import this repository in **Vercel → Add New → Project** (Root Directory: `./`).
+2. Add the 4 environment variables (`GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) in **Project Settings → Environment Variables**.
+3. Click **Deploy**.
