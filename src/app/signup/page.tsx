@@ -3,21 +3,32 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Loader2, Lock, Mail, Pill } from "lucide-react";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { CheckCircle2, Loader2, Lock, Mail, Pill } from "lucide-react";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
-export default function LoginPage() {
+export default function SignupPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setMessage(null);
 
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
     if (!isSupabaseConfigured()) {
       setError(
         "Supabase environment variables are not configured. Check frontend/.env.local."
@@ -27,18 +38,24 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const { error: authError } =
-        await getSupabaseClient().auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
+      const { data, error: authError } = await createClient().auth.signUp({
+        email: email.trim(),
+        password,
+      });
       if (authError) {
         setError(authError.message);
         return;
       }
-      router.push("/");
+      if (data.session) {
+        router.push("/");
+        router.refresh();
+      } else {
+        setMessage(
+          "Account created! Please check your email to confirm your address, then log in."
+        );
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed.");
+      setError(err instanceof Error ? err.message : "Sign up failed.");
     } finally {
       setLoading(false);
     }
@@ -51,10 +68,11 @@ export default function LoginPage() {
           <Pill className="h-6 w-6" />
         </div>
         <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-          Welcome back to Rx Reader
+          Create your Rx Reader account
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Log in to scan prescriptions and access your private history.
+          Your prescriptions stay private and encrypted inside your personal
+          folder.
         </p>
       </div>
 
@@ -97,10 +115,34 @@ export default function LoginPage() {
               id="password"
               type="password"
               required
-              autoComplete="current-password"
+              minLength={6}
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="At least 6 characters"
+              className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="confirm-password"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
+          >
+            Confirm password
+          </label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              id="confirm-password"
+              type="password"
+              required
+              minLength={6}
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter your password"
               className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
@@ -112,22 +154,29 @@ export default function LoginPage() {
           </div>
         )}
 
+        {message && (
+          <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            <span>{message}</span>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={loading}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          <span>{loading ? "Logging in..." : "Log in"}</span>
+          <span>{loading ? "Creating account..." : "Create account"}</span>
         </button>
 
         <p className="text-center text-sm text-slate-600">
-          Don&apos;t have an account?{" "}
+          Already have an account?{" "}
           <Link
-            href="/signup"
+            href="/login"
             className="font-semibold text-teal-700 hover:underline"
           >
-            Sign up
+            Log in
           </Link>
         </p>
       </form>
@@ -136,7 +185,7 @@ export default function LoginPage() {
 
       {!isSupabaseConfigured() && (
         <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-900">
-          <p className="font-semibold">Setup required before logging in</p>
+          <p className="font-semibold">Setup required before signing up</p>
           <p className="mt-1">
             Replace the placeholder values in{" "}
             <code className="rounded bg-sky-100 px-1 py-0.5 font-mono">

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -21,9 +21,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       return;
     }
 
-    const supabase = getSupabaseClient();
-    supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      if (!data.user) {
         router.replace("/login");
       } else {
         setStatus("authenticated");

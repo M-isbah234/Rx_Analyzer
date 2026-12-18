@@ -23,7 +23,7 @@ import {
   fetchConfigStatus,
 } from "@/lib/api";
 import type { AllergyItem, ConfigStatus } from "@/lib/types";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -57,10 +57,10 @@ export default function ScanPage() {
       .catch(() => setBackendStatus(null));
 
     if (!ready) return;
-    getSupabaseClient()
-      .auth.getSession()
+    createClient()
+      .auth.getUser()
       .then(({ data }) => {
-        const signedIn = Boolean(data.session);
+        const signedIn = Boolean(data.user);
         setIsSignedIn(signedIn);
         if (signedIn) {
           fetchAllergies()

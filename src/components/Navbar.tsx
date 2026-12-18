@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { History, LogOut, Pill, ScanLine } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -14,7 +14,7 @@ export function Navbar() {
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    const supabase = getSupabaseClient();
+    const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
     const {
       data: { subscription },
@@ -26,8 +26,9 @@ export function Navbar() {
 
   async function handleSignOut() {
     if (!isSupabaseConfigured()) return;
-    await getSupabaseClient().auth.signOut();
+    await createClient().auth.signOut();
     router.push("/login");
+    router.refresh();
   }
 
   const navLinkClass = (active: boolean) =>

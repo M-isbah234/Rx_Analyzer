@@ -1,4 +1,3 @@
-import { getAccessToken } from "./supabase";
 import type {
   AllergyItem,
   AnalyzeResponse,
@@ -6,20 +5,6 @@ import type {
   PrescriptionHistoryItem,
   SafetyCheckResponse,
 } from "./types";
-
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(
-  /\/+$/,
-  ""
-);
-
-async function authHeaders(extra?: HeadersInit): Promise<Headers> {
-  const headers = new Headers(extra);
-  const token = await getAccessToken();
-  if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
-  }
-  return headers;
-}
 
 async function parseError(response: Response): Promise<string> {
   try {
@@ -32,7 +17,7 @@ async function parseError(response: Response): Promise<string> {
 }
 
 export async function fetchConfigStatus(): Promise<ConfigStatus> {
-  const response = await fetch(`${API_BASE}/api/config-status`, {
+  const response = await fetch("/api/config-status", {
     cache: "no-store",
   });
   if (!response.ok) {
@@ -45,9 +30,8 @@ export async function analyzePrescription(file: File): Promise<AnalyzeResponse> 
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE}/api/analyze`, {
+  const response = await fetch("/api/analyze", {
     method: "POST",
-    headers: await authHeaders(),
     body: formData,
   });
 
@@ -58,8 +42,7 @@ export async function analyzePrescription(file: File): Promise<AnalyzeResponse> 
 }
 
 export async function fetchPrescriptions(): Promise<PrescriptionHistoryItem[]> {
-  const response = await fetch(`${API_BASE}/api/prescriptions`, {
-    headers: await authHeaders(),
+  const response = await fetch("/api/prescriptions", {
     cache: "no-store",
   });
   if (!response.ok) {
@@ -71,8 +54,7 @@ export async function fetchPrescriptions(): Promise<PrescriptionHistoryItem[]> {
 export async function fetchPrescriptionById(
   id: string
 ): Promise<PrescriptionHistoryItem> {
-  const response = await fetch(`${API_BASE}/api/prescriptions/${id}`, {
-    headers: await authHeaders(),
+  const response = await fetch(`/api/prescriptions/${id}`, {
     cache: "no-store",
   });
   if (!response.ok) {
@@ -82,9 +64,8 @@ export async function fetchPrescriptionById(
 }
 
 export async function deletePrescription(id: string): Promise<void> {
-  const response = await fetch(`${API_BASE}/api/prescriptions/${id}`, {
+  const response = await fetch(`/api/prescriptions/${id}`, {
     method: "DELETE",
-    headers: await authHeaders(),
   });
   if (!response.ok) {
     throw new Error(await parseError(response));
@@ -95,9 +76,9 @@ export async function checkSafety(
   medicines: string[],
   allergies?: string[]
 ): Promise<SafetyCheckResponse> {
-  const response = await fetch(`${API_BASE}/api/check-safety`, {
+  const response = await fetch("/api/check-safety", {
     method: "POST",
-    headers: await authHeaders({ "Content-Type": "application/json" }),
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ medicines, allergies }),
   });
   if (!response.ok) {
@@ -110,9 +91,9 @@ export async function synthesizeSpeech(
   text: string,
   language: "en" | "ur"
 ): Promise<Blob> {
-  const response = await fetch(`${API_BASE}/api/tts`, {
+  const response = await fetch("/api/tts", {
     method: "POST",
-    headers: await authHeaders({ "Content-Type": "application/json" }),
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, language }),
   });
   if (!response.ok) {
@@ -122,8 +103,7 @@ export async function synthesizeSpeech(
 }
 
 export async function fetchAllergies(): Promise<AllergyItem[]> {
-  const response = await fetch(`${API_BASE}/api/allergies`, {
-    headers: await authHeaders(),
+  const response = await fetch("/api/allergies", {
     cache: "no-store",
   });
   if (!response.ok) {
@@ -133,9 +113,9 @@ export async function fetchAllergies(): Promise<AllergyItem[]> {
 }
 
 export async function addAllergy(allergen: string): Promise<AllergyItem> {
-  const response = await fetch(`${API_BASE}/api/allergies`, {
+  const response = await fetch("/api/allergies", {
     method: "POST",
-    headers: await authHeaders({ "Content-Type": "application/json" }),
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ allergen }),
   });
   if (!response.ok) {
@@ -145,9 +125,8 @@ export async function addAllergy(allergen: string): Promise<AllergyItem> {
 }
 
 export async function deleteAllergy(id: string): Promise<void> {
-  const response = await fetch(`${API_BASE}/api/allergies/${id}`, {
+  const response = await fetch(`/api/allergies/${id}`, {
     method: "DELETE",
-    headers: await authHeaders(),
   });
   if (!response.ok) {
     throw new Error(await parseError(response));
