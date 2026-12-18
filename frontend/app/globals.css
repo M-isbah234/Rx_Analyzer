@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
