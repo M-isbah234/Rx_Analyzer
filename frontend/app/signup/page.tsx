@@ -188,7 +188,7 @@ export default function SignupPage() {
           <p className="mt-1">
             Replace the placeholder values in{" "}
             <code className="rounded bg-sky-100 px-1 py-0.5 font-mono">
-              frontend/.env.local
+              .env
             </code>{" "}
             with your real Supabase URL and Anon Key, then restart Next.js.
           </p>

@@ -49,7 +49,7 @@ async def get_current_user(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=(
                 "Supabase is not configured yet. Set real SUPABASE_URL and "
-                "SUPABASE_SERVICE_ROLE_KEY values in backend/.env."
+                "SUPABASE_SERVICE_ROLE_KEY values in the root .env file."
             ),
         )
 

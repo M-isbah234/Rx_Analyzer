@@ -169,20 +169,20 @@ export default function ScanPage() {
             <ul className="list-disc pl-4 space-y-0.5">
               {!frontendSupabaseReady && (
                 <li>
-                  Set real Supabase URL &amp; Anon Key in{" "}
-                  <code className="font-mono">frontend/.env.local</code>
+                  Set real Supabase URL &amp; Anon Key in the root{" "}
+                  <code className="font-mono">.env</code>
                 </li>
               )}
               {backendStatus && !backendStatus.supabase_configured && (
                 <li>
-                  Set real Supabase URL &amp; Service Role Key in{" "}
-                  <code className="font-mono">backend/.env</code>
+                  Set real Supabase URL &amp; Service Role Key in the root{" "}
+                  <code className="font-mono">.env</code>
                 </li>
               )}
               {backendStatus && !backendStatus.gemini_configured && (
                 <li>
-                  Set real <code className="font-mono">GEMINI_API_KEY</code> in{" "}
-                  <code className="font-mono">backend/.env</code>
+                  Set real <code className="font-mono">GEMINI_API_KEY</code> in
+                  the root <code className="font-mono">.env</code>
                 </li>
               )}
             </ul>

@@ -110,7 +110,7 @@ def extract_prescription_from_image(
     settings = get_settings()
     if not settings.gemini_configured:
         raise RuntimeError(
-            "GEMINI_API_KEY is not configured yet. Set a real key in backend/.env."
+            "GEMINI_API_KEY is not configured yet. Set a real key in the root .env file."
         )
 
     client = genai.Client(api_key=settings.gemini_api_key)

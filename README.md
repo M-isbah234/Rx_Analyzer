@@ -75,23 +75,26 @@ Prescription_Analyzer/
    - `prescriptions`, `medicines`, and `user_allergies` tables with RLS (`auth.uid() = user_id`)
    - Private Storage bucket `prescriptions` with folder-scoped policies (`{auth.uid()}/*`)
 
-### 2. Backend (Modules 2–6)
+### 2. Environment Variables (Single Root `.env`)
+```bash
+cp .env.example .env   # Fill in GEMINI_API_KEY, SUPABASE_*, NEXT_PUBLIC_SUPABASE_*
+```
+
+### 3. Backend (Modules 2–6)
 ```bash
 cd backend
 python -m venv .venv
 .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # Fill in GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ALLOWED_ORIGINS
 uvicorn main:app --reload --port 8000
 ```
 
 Interactive OpenAPI docs: `http://localhost:8000/docs`
 
-### 3. Frontend (Module 7)
+### 4. Frontend (Module 7)
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local  # Fill in NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_API_URL
 npm run dev
 ```
 

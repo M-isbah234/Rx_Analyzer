@@ -1,12 +1,15 @@
 from functools import lru_cache
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
 
 class Settings(BaseSettings):
-    """Application settings loaded from environment variables."""
+    """Application settings loaded from the single root .env file."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=ROOT_ENV_PATH,
         env_file_encoding="utf-8",
         extra="ignore",
     )
