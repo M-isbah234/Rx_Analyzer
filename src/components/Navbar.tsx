@@ -32,7 +32,7 @@ export function Navbar() {
   }
 
   const navLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+    `inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
       active
         ? "bg-teal-50 text-teal-800"
         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -40,13 +40,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
-            <Pill className="h-5 w-5" />
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-16 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
+            <Pill className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-slate-900">
+            <span className="block text-sm font-bold tracking-tight text-slate-900 sm:text-base">
               Rx Reader
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
@@ -57,19 +57,19 @@ export function Navbar() {
 
         <nav className="flex items-center gap-1 sm:gap-2">
           <Link href="/" className={navLinkClass(pathname === "/")}>
-            <ScanLine className="h-4 w-4" />
+            <ScanLine className="h-4 w-4 shrink-0" />
             <span>Scan</span>
           </Link>
           <Link
             href="/history"
             className={navLinkClass(pathname?.startsWith("/history") ?? false)}
           >
-            <History className="h-4 w-4" />
-            <span>My History</span>
+            <History className="h-4 w-4 shrink-0" />
+            <span>History</span>
           </Link>
 
           {user ? (
-            <div className="ml-1 flex items-center gap-2">
+            <div className="ml-0.5 flex items-center gap-2 sm:ml-1">
               {user.email && (
                 <span
                   className="hidden max-w-[160px] truncate rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 md:inline-block"
@@ -81,17 +81,17 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 sm:px-3 sm:text-sm"
                 title={user.email ?? "Sign out"}
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4 shrink-0" />
                 <span className="hidden sm:inline">Sign out</span>
               </button>
             </div>
           ) : (
             <Link
               href="/login"
-              className="ml-1 inline-flex items-center rounded-lg bg-teal-700 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+              className="ml-0.5 inline-flex items-center whitespace-nowrap rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 sm:ml-1 sm:px-3.5 sm:text-sm"
             >
               Log in
             </Link>
