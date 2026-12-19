@@ -27,8 +27,14 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
+      const trimmed = email.trim();
+      const loginEmail =
+        trimmed.toLowerCase() === "admin123"
+          ? "admin123@rxreader.local"
+          : trimmed;
+
       const { error: authError } = await createClient().auth.signInWithPassword({
-        email: email.trim(),
+        email: loginEmail,
         password,
       });
       if (authError) {
@@ -67,18 +73,18 @@ export default function LoginPage() {
             htmlFor="email"
             className="mb-1.5 block text-sm font-medium text-slate-700"
           >
-            Email address
+            Email or username
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               id="email"
-              type="email"
+              type="text"
               required
-              autoComplete="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="you@example.com or admin123"
               className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
@@ -129,6 +135,11 @@ export default function LoginPage() {
           >
             Sign up
           </Link>
+        </p>
+
+        <p className="rounded-xl bg-slate-50 px-3 py-2 text-center text-xs text-slate-500">
+          Testing login: <span className="font-mono font-semibold text-slate-700">admin123</span> /{" "}
+          <span className="font-mono font-semibold text-slate-700">123456</span>
         </p>
       </form>
 
