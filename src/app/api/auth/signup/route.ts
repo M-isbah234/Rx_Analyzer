@@ -48,54 +48,73 @@ export async function POST(request: Request) {
   const { email, username, password } = parsed.data;
   const lowerUsername = username.toLowerCase();
 
-  // Enforce unique username across existing Supabase users
-  if (isServiceRoleConfigured()) {
-    const admin = await createStorageClient();
-    const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
-      page: 1,
-      perPage: 1000,
-    });
-    if (!listErr && listData?.users) {
-      const taken = listData.users.some(
-        (u) =>
-          String(u.user_metadata?.username ?? "").toLowerCase() ===
-          lowerUsername
+  if (!isServiceRoleConfigured()) {
+    return NextResponse.json(
+      { detail: "SUPABASE_SERVICE_ROLE_KEY is required for instant signup." },
+      { status: 503 }
+    );
+  }
+
+  const admin = await createStorageClient();
+
+  // Check duplicate username or email before creating
+  const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
+    page: 1,
+    perPage: 1000,
+  });
+  if (!listErr && listData?.users) {
+    const usernameTaken = listData.users.some(
+      (u) =>
+        String(u.user_metadata?.username ?? "").toLowerCase() === lowerUsername
+    );
+    if (usernameTaken) {
+      return NextResponse.json(
+        { detail: "Username is already taken. Please choose another." },
+        { status: 409 }
       );
-      if (taken) {
-        return NextResponse.json(
-          { detail: "Username is already taken. Please choose another." },
-          { status: 409 }
-        );
-      }
+    }
+    const emailTaken = listData.users.some(
+      (u) => (u.email ?? "").toLowerCase() === email.toLowerCase()
+    );
+    if (emailTaken) {
+      return NextResponse.json(
+        { detail: "An account with this email already exists." },
+        { status: 409 }
+      );
     }
   }
 
-  const forwardedProto = request.headers.get("x-forwarded-proto");
-  const forwardedHost = request.headers.get("x-forwarded-host");
-  const originHeader = request.headers.get("origin");
-  const appOrigin =
-    forwardedProto && forwardedHost
-      ? `${forwardedProto.split(",")[0].trim()}://${forwardedHost.split(",")[0].trim()}`
-      : originHeader || new URL(request.url).origin;
-
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
+  // Create user pre-confirmed (email_confirm: true) so no confirmation email is sent
+  const { error: createError } = await admin.auth.admin.createUser({
     email,
     password,
-    options: {
-      data: { username },
-      emailRedirectTo: `${appOrigin}/auth/callback`,
-    },
+    email_confirm: true,
+    user_metadata: { username },
   });
 
-  if (error) {
-    return NextResponse.json({ detail: error.message }, { status: 400 });
+  if (createError) {
+    return NextResponse.json({ detail: createError.message }, { status: 400 });
+  }
+
+  // Immediately sign the user in so session cookies are set on the response
+  const supabase = await createClient();
+  const { data: signInData, error: signInError } =
+    await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+  if (signInError) {
+    return NextResponse.json(
+      { ok: true, needsEmailConfirmation: false },
+      { status: 201 }
+    );
   }
 
   return NextResponse.json(
     {
       ok: true,
-      needsEmailConfirmation: !data.session,
+      needsEmailConfirmation: !signInData.session,
     },
     { status: 201 }
   );
