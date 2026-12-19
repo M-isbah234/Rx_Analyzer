@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       status: 200,
       headers: {
         "Content-Type": "audio/mpeg",
-        "Content-Disposition": `inline; filename="rx-reader-${language}.mp3"`,
+        "Content-Disposition": `inline; filename="rx-analyzer-${language}.mp3"`,
         "Cache-Control": "no-store",
       },
     });

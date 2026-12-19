@@ -139,7 +139,7 @@ function RemindersContent() {
 
   async function handleCopySchedule() {
     const lines = [
-      `Rx Reader Daily Schedule (Day ${dayNumber} of ${maxDays})`,
+      `Rx Analyzer Daily Schedule (Day ${dayNumber} of ${maxDays})`,
       ...timedSlots.flatMap(([time, meds]) => [
         `\n${time}`,
         ...meds.map((m) => `  - ${m.drug}${m.dose ? ` (${m.dose})` : ""}${m.instructions ? ` — ${m.instructions}` : ""}`),

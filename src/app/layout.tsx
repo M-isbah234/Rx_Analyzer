@@ -15,7 +15,7 @@ const notoUrdu = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: "Rx Reader — AI Prescription Reader & History Portal",
+  title: "Rx Analyzer — AI Prescription Reader & History Portal",
   description:
     "A reading aid for prescriptions with plain English and Urdu explanations, audio playback, and private history. Always confirm with your pharmacist or doctor.",
 };

@@ -1,4 +1,4 @@
-# Rx Reader — AI Prescription Reader & History Portal
+# Rx Analyzer — AI Prescription Reader & History Portal
 
 > **Safety reminder:** A reading aid, not medical advice. Always confirm with your pharmacist or doctor.
 
@@ -14,7 +14,7 @@ All-in-one **Next.js (App Router) + TypeScript + Tailwind CSS + Supabase** appli
 ## Project Structure
 
 ```text
-Prescription_Analyzer/
+Rx_Analyzer/
 ├── .env.example
 ├── .gitignore
 ├── next.config.ts
@@ -78,6 +78,6 @@ npm run dev
 Open `http://localhost:3000`.
 
 ### 3. Deploy as One Project on Vercel
-1. Import this repository in **Vercel → Add New → Project** (Root Directory: `./`).
+1. Import this repository (`M-isbah234/Rx_Analyzer`) in **Vercel → Add New → Project** (Root Directory: `./`).
 2. Add the 4 environment variables (`GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) in **Project Settings → Environment Variables**.
 3. Click **Deploy**.

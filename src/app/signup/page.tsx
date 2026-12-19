@@ -80,7 +80,7 @@ export default function SignupPage() {
           <Pill className="h-6 w-6" />
         </div>
         <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-          Create your Rx Reader account
+          Create your Rx Analyzer account
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Your prescriptions stay private and encrypted inside your personal

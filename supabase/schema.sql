@@ -1,5 +1,5 @@
 -- ============================================================================
--- Rx Reader — Module 1: Supabase Database, Row-Level Security & Private Storage
+-- Rx Analyzer — Module 1: Supabase Database, Row-Level Security & Private Storage
 -- Run this script in the Supabase SQL Editor.
 -- ============================================================================
 

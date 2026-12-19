@@ -47,7 +47,7 @@ export function Navbar() {
           </div>
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-slate-900 sm:text-base">
-              Rx Reader
+              Rx Analyzer
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
               EN / اردو Prescription Aid
