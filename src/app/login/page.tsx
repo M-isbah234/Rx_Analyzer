@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Loader2, Lock, Mail, Pill } from "lucide-react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { Loader2, Lock, Pill, User } from "lucide-react";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,25 +20,24 @@ export default function LoginPage() {
 
     if (!isSupabaseConfigured()) {
       setError(
-        "Supabase environment variables are not configured. Check frontend/.env.local."
+        "Supabase environment variables are not configured. Check your root .env."
       );
       return;
     }
 
     setLoading(true);
     try {
-      const trimmed = email.trim();
-      const loginEmail =
-        trimmed.toLowerCase() === "admin123"
-          ? "admin123@rxreader.local"
-          : trimmed;
-
-      const { error: authError } = await createClient().auth.signInWithPassword({
-        email: loginEmail,
-        password,
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
       });
-      if (authError) {
-        setError(authError.message);
+      const body = await response.json();
+      if (!response.ok) {
+        setError(body?.detail || "Invalid username or password.");
         return;
       }
       router.push("/");
@@ -60,7 +59,7 @@ export default function LoginPage() {
           Welcome back to Rx Reader
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Log in to scan prescriptions and access your private history.
+          Log in with your username and password.
         </p>
       </div>
 
@@ -70,21 +69,21 @@ export default function LoginPage() {
       >
         <div>
           <label
-            htmlFor="email"
+            htmlFor="username"
             className="mb-1.5 block text-sm font-medium text-slate-700"
           >
-            Email or username
+            Username
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
-              id="email"
+              id="username"
               type="text"
               required
               autoComplete="username"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com or admin123"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter your username"
               className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>

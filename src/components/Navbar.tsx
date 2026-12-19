@@ -70,12 +70,14 @@ export function Navbar() {
 
           {user ? (
             <div className="ml-0.5 flex items-center gap-2 sm:ml-1">
-              {user.email && (
+              {(user.user_metadata?.username || user.email) && (
                 <span
                   className="hidden max-w-[160px] truncate rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 md:inline-block"
-                  title={user.email}
+                  title={String(user.user_metadata?.username ?? user.email)}
                 >
-                  {user.email}
+                  {user.user_metadata?.username
+                    ? `@${user.user_metadata.username}`
+                    : user.email}
                 </span>
               )}
               <button

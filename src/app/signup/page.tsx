@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle2, Loader2, Lock, Mail, Pill } from "lucide-react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { CheckCircle2, Loader2, Lock, Mail, Pill, User } from "lucide-react";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
 export default function SignupPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,6 +22,10 @@ export default function SignupPage() {
     setError(null);
     setMessage(null);
 
+    if (username.trim().length < 3) {
+      setError("Username must be at least 3 characters.");
+      return;
+    }
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
@@ -31,28 +36,35 @@ export default function SignupPage() {
     }
     if (!isSupabaseConfigured()) {
       setError(
-        "Supabase environment variables are not configured. Check frontend/.env.local."
+        "Supabase environment variables are not configured. Check your root .env."
       );
       return;
     }
 
     setLoading(true);
     try {
-      const { data, error: authError } = await createClient().auth.signUp({
-        email: email.trim(),
-        password,
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          username: username.trim(),
+          password,
+        }),
       });
-      if (authError) {
-        setError(authError.message);
+      const body = await response.json();
+      if (!response.ok) {
+        setError(body?.detail || "Sign up failed.");
         return;
       }
-      if (data.session) {
+
+      if (body.needsEmailConfirmation) {
+        setMessage(
+          "Account created! Please check your email to confirm your address, then log in with your username."
+        );
+      } else {
         router.push("/");
         router.refresh();
-      } else {
-        setMessage(
-          "Account created! Please check your email to confirm your address, then log in."
-        );
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign up failed.");
@@ -97,6 +109,31 @@ export default function SignupPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
+              className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="username"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
+          >
+            Username
+          </label>
+          <div className="relative">
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              id="username"
+              type="text"
+              required
+              minLength={3}
+              maxLength={30}
+              pattern="[a-zA-Z0-9._-]+"
+              autoComplete="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="e.g. aamir_99"
               className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
