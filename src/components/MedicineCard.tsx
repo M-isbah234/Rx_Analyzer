@@ -15,15 +15,15 @@ export function MedicineCard({
 
   return (
     <article
-      className={`rounded-2xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md ${
+      className={`rounded-2xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5 ${
         isFlagged ? "border-amber-300" : "border-slate-200"
       }`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-            <Pill className="h-5 w-5 shrink-0 text-teal-700" />
-            <span>{medicine.drug}</span>
+      <div className="flex flex-wrap items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
+          <h3 className="flex items-start gap-2 break-words text-base font-bold text-slate-900 sm:text-lg">
+            <Pill className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
+            <span className="min-w-0 break-words">{medicine.drug}</span>
           </h3>
           {medicine.dose && (
             <p className="mt-0.5 text-sm font-medium text-slate-600">
@@ -31,7 +31,9 @@ export function MedicineCard({
             </p>
           )}
         </div>
-        <ConfidenceBadge confidence={medicine.confidence} />
+        <div className="shrink-0">
+          <ConfidenceBadge confidence={medicine.confidence} />
+        </div>
       </div>
 
       {/* Quick tags */}
