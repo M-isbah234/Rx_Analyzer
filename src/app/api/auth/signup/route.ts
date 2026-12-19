@@ -69,7 +69,10 @@ export async function POST(request: Request) {
     );
     if (usernameTaken) {
       return NextResponse.json(
-        { detail: "Username is already taken. Please choose another." },
+        {
+          code: "USERNAME_TAKEN",
+          detail: "This username already exists. Please choose a different username.",
+        },
         { status: 409 }
       );
     }
