@@ -23,6 +23,7 @@ import {
   fetchConfigStatus,
 } from "@/lib/api";
 import type { AllergyItem, ConfigStatus } from "@/lib/types";
+import { compressImageForUpload } from "@/lib/image";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { SafetyBanner } from "@/components/SafetyBanner";
 
@@ -112,7 +113,8 @@ export default function ScanPage() {
     setError(null);
     setAnalyzing(true);
     try {
-      const result = await analyzePrescription(selectedFile);
+      const uploadFile = await compressImageForUpload(selectedFile);
+      const result = await analyzePrescription(uploadFile);
       router.push(`/results/${result.id}`);
     } catch (err) {
       setError(

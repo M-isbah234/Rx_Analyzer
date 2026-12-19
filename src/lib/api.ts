@@ -7,6 +7,9 @@ import type {
 } from "./types";
 
 async function parseError(response: Response): Promise<string> {
+  if (response.status === 413) {
+    return "Image is too large for upload. Please try a smaller photo.";
+  }
   try {
     const body = await response.json();
     if (body?.detail) return String(body.detail);
