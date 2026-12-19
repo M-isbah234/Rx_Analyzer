@@ -70,12 +70,21 @@ export async function POST(request: Request) {
     }
   }
 
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const originHeader = request.headers.get("origin");
+  const appOrigin =
+    forwardedProto && forwardedHost
+      ? `${forwardedProto.split(",")[0].trim()}://${forwardedHost.split(",")[0].trim()}`
+      : originHeader || new URL(request.url).origin;
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { username },
+      emailRedirectTo: `${appOrigin}/auth/callback`,
     },
   });
 
