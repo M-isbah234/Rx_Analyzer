@@ -27,9 +27,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${notoUrdu.variable}`}>
-      <body className="min-h-screen bg-slate-50 text-slate-900">
+      <body className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
         <Navbar />
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8">
           {children}
         </main>
       </body>
