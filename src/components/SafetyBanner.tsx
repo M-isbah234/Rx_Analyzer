@@ -9,7 +9,7 @@ export function SafetyBanner({ compact = false }: SafetyBannerProps) {
   return (
     <div
       role="note"
-      className={`flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 ${
+      className={`glass-tint-amber flex items-start gap-3 rounded-2xl text-amber-900 ${
         compact ? "px-3.5 py-2.5 text-xs" : "px-4 py-3 text-sm"
       }`}
     >

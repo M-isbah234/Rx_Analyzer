@@ -164,12 +164,12 @@ function ResultContent() {
 
       {/* Inline Listen / Translation Panel */}
       {listenOpen && (
-        <section className="rounded-2xl border border-teal-200 bg-teal-50/50 p-5 space-y-4">
+        <section className="glass-tint-teal rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-bold text-slate-900">
               Read-Aloud Audio &amp; Translation Panel
             </h2>
-            <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+            <div className="glass-panel inline-flex rounded-xl p-1">
               <button
                 type="button"
                 onClick={() => setListenLang("en")}
@@ -197,7 +197,7 @@ function ResultContent() {
 
           <AudioPlayer text={combinedSpeechText} language={listenLang} />
 
-          <div className="space-y-2 rounded-xl border border-teal-100 bg-white p-4">
+          <div className="space-y-2 rounded-xl border border-white/70 bg-white/70 p-4 backdrop-blur-md">
             {prescription.medicines.map((m, idx) =>
               listenLang === "ur" ? (
                 <p
@@ -225,7 +225,7 @@ function ResultContent() {
           {warnings.map((w, idx) => (
             <div
               key={`${w.type}-${idx}`}
-              className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+              className="glass-tint-rose flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-rose-900"
             >
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
               <div>
@@ -244,7 +244,7 @@ function ResultContent() {
         </section>
       ) : (
         safetyChecked && (
-          <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
+          <div className="glass-tint-emerald flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-medium text-emerald-800">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span>
               No allergy or known interaction warnings found in our local rules.
@@ -256,7 +256,7 @@ function ResultContent() {
 
       {/* Flagged handwriting warning */}
       {prescription.has_flagged_items && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="glass-tint-amber flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <p>
             One or more medicines were flagged as{" "}
@@ -269,7 +269,7 @@ function ResultContent() {
 
       {/* General notes from Gemini */}
       {prescription.notes && (
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm">
+        <div className="glass-card rounded-xl px-4 py-3 text-sm text-slate-700">
           <span className="font-semibold text-slate-900">Doctor / Reader notes:</span>{" "}
           {prescription.notes}
         </div>
@@ -278,8 +278,8 @@ function ResultContent() {
       {/* Main split grid: Image preview + medicine cards */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-20">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+          <div className="glass-card overflow-hidden rounded-2xl lg:sticky lg:top-20">
+            <div className="flex items-center justify-between border-b border-slate-200/60 px-4 py-3">
               <span className="text-sm font-semibold text-slate-800">
                 Uploaded Prescription
               </span>

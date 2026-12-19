@@ -215,7 +215,7 @@ function RemindersContent() {
 
       {/* Top warning banner for flagged items */}
       {prescription.has_flagged_items && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-sm text-amber-900">
+        <div className="glass-tint-amber flex items-start gap-3 rounded-2xl px-4 py-3.5 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <p>
             <span className="font-semibold">Confirm before scheduling:</span>{" "}
@@ -227,7 +227,7 @@ function RemindersContent() {
       )}
 
       {/* Course progress bar */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section className="glass-card rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span className="flex items-center gap-1.5 font-semibold text-slate-900">
             <CalendarDays className="h-4 w-4 text-teal-700" />
@@ -273,7 +273,7 @@ function RemindersContent() {
           timedSlots.map(([time, meds]) => (
             <div
               key={time}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="glass-card rounded-2xl p-5"
             >
               <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
                 <Clock className="h-4 w-4 text-teal-700" />
@@ -340,7 +340,7 @@ function RemindersContent() {
 
       {/* Separate PRN section */}
       {prnMedicines.length > 0 && (
-        <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">
+        <section className="glass-tint-indigo rounded-2xl p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-indigo-950">
             <Info className="h-5 w-5 text-indigo-600" />
             Only If Needed (PRN / SOS)

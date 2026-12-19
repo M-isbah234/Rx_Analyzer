@@ -15,8 +15,8 @@ export function MedicineCard({
 
   return (
     <article
-      className={`rounded-2xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5 ${
-        isFlagged ? "border-amber-300" : "border-slate-200"
+      className={`glass-card rounded-2xl p-4 transition-all hover:bg-white/80 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:p-5 ${
+        isFlagged ? "!border-amber-300/90" : ""
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
@@ -64,7 +64,7 @@ export function MedicineCard({
 
       {/* Pharmacist warning */}
       {isFlagged && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        <div className="glass-tint-amber mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-xs text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             {medicine.warning ||
@@ -74,7 +74,7 @@ export function MedicineCard({
       )}
 
       {/* Plain language explanations */}
-      <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5">
+      <div className="mt-4 space-y-2.5 border-t border-slate-200/60 pt-3.5">
         {(language === "en" || language === "both") &&
           medicine.plain_english && (
             <p className="text-sm leading-relaxed text-slate-700">

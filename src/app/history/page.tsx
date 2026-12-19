@@ -102,7 +102,7 @@ function HistoryContent() {
       {/* Filter & search bar */}
       {items.length > 0 && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="grid w-full grid-cols-3 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
+          <div className="glass-panel grid w-full grid-cols-3 rounded-xl p-1 sm:inline-flex sm:w-auto">
             {(["all", "flagged", "clear"] as FilterMode[]).map((mode) => (
               <button
                 key={mode}
@@ -111,7 +111,7 @@ function HistoryContent() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-colors ${
                   filter === mode
                     ? "bg-teal-700 text-white"
-                    : "text-slate-600 hover:bg-slate-100"
+                    : "text-slate-600 hover:bg-white/60"
                 }`}
               >
                 {mode}
@@ -126,7 +126,7 @@ function HistoryContent() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search medicine..."
-              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className="glass-panel w-full rounded-xl py-2 pl-9 pr-3 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ function HistoryContent() {
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+              className="glass-card flex flex-col overflow-hidden rounded-2xl transition-all hover:bg-white/80 hover:shadow-[0_12px_36px_rgba(15,23,42,0.08)]"
             >
               <Link
                 href={`/results/${item.id}`}

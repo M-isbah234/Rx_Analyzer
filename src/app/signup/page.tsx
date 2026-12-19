@@ -90,7 +90,7 @@ export default function SignupPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="glass-card space-y-4 rounded-2xl p-6"
       >
         <div>
           <label

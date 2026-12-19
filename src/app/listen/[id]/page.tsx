@@ -83,7 +83,7 @@ function ListenContent() {
         </div>
 
         {/* English / Urdu toggle */}
-        <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex">
+        <div className="glass-panel grid grid-cols-2 rounded-xl p-1 sm:inline-flex">
           <button
             type="button"
             onClick={() => setLanguage("en")}
@@ -110,7 +110,7 @@ function ListenContent() {
       </div>
 
       {/* Play all card */}
-      <section className="rounded-2xl border border-teal-200 bg-white p-5 shadow-sm">
+      <section className="glass-tint-teal rounded-2xl p-5">
         <h2 className="text-sm font-semibold text-slate-800">
           {language === "ur"
             ? "پورا نسخہ سنیں (Read All in Urdu)"
@@ -140,7 +140,7 @@ function ListenContent() {
           return (
             <article
               key={med.id ?? `${med.drug}-${idx}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="glass-card rounded-2xl p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>

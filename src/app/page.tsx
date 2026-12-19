@@ -207,7 +207,7 @@ export default function ScanPage() {
 
         <Link
           href="/history"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 sm:w-auto sm:py-2"
+          className="glass-panel inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-white/80 sm:w-auto sm:py-2"
         >
           <History className="h-4 w-4 text-teal-700" />
           My History
@@ -215,7 +215,7 @@ export default function ScanPage() {
       </div>
 
       {/* Upload / Capture card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <section className="glass-card rounded-2xl p-4 sm:p-6">
         <input
           ref={cameraInputRef}
           type="file"
@@ -285,10 +285,10 @@ export default function ScanPage() {
             }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
-            className={`rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
+            className={`rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors backdrop-blur-sm ${
               isDragging
                 ? "border-teal-600 bg-teal-50/70"
-                : "border-slate-300 bg-slate-50/70"
+                : "border-slate-300/80 bg-white/45"
             }`}
           >
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
@@ -351,7 +351,7 @@ export default function ScanPage() {
 
       {/* Saved allergies panel */}
       {isSignedIn && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="glass-card rounded-2xl p-5">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-teal-700" />
             <h2 className="text-base font-semibold text-slate-900">
