@@ -67,7 +67,7 @@ function ListenContent() {
     <div className="mx-auto max-w-3xl space-y-6">
       <SafetyBanner />
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             href={`/results/${prescription.id}`}
@@ -76,14 +76,14 @@ function ListenContent() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to results
           </Link>
-          <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <Volume2 className="h-6 w-6 text-teal-700" />
+          <h1 className="mt-1 flex items-center gap-2 text-xl font-bold text-slate-900 sm:text-2xl">
+            <Volume2 className="h-6 w-6 shrink-0 text-teal-700" />
             Listen &amp; Translate
           </h1>
         </div>
 
         {/* English / Urdu toggle */}
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+        <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex">
           <button
             type="button"
             onClick={() => setLanguage("en")}
