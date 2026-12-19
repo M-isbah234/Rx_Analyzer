@@ -18,7 +18,10 @@ const SignupSchema = z.object({
       /^[a-zA-Z0-9._-]+$/,
       "Username can only contain letters, numbers, dots, underscores, or hyphens."
     ),
-  password: z.string().min(6, "Password must be at least 6 characters."),
+  password: z
+    .string()
+    .min(6, "Password must be at least 6 characters.")
+    .max(128, "Password must be at most 128 characters."),
 });
 
 export async function POST(request: Request) {
@@ -44,13 +47,6 @@ export async function POST(request: Request) {
 
   const { email, username, password } = parsed.data;
   const lowerUsername = username.toLowerCase();
-
-  if (lowerUsername === "admin123") {
-    return NextResponse.json(
-      { detail: "That username is reserved." },
-      { status: 409 }
-    );
-  }
 
   // Enforce unique username across existing Supabase users
   if (isServiceRoleConfigured()) {

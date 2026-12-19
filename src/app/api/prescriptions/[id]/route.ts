@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import {
   createClient,
   createStorageClient,
@@ -8,6 +9,7 @@ import { SAFETY_DISCLAIMER } from "@/lib/types";
 
 const BUCKET = "prescriptions";
 const SIGNED_URL_TTL = 3600;
+const UuidSchema = z.string().uuid();
 
 export async function GET(
   _request: Request,
@@ -21,6 +23,12 @@ export async function GET(
   }
 
   const { id } = await context.params;
+  if (!UuidSchema.safeParse(id).success) {
+    return NextResponse.json(
+      { detail: "Invalid prescription ID." },
+      { status: 400 }
+    );
+  }
   const supabase = await createClient();
   const {
     data: { user },
@@ -103,6 +111,12 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
+  if (!UuidSchema.safeParse(id).success) {
+    return NextResponse.json(
+      { detail: "Invalid prescription ID." },
+      { status: 400 }
+    );
+  }
   const supabase = await createClient();
   const {
     data: { user },

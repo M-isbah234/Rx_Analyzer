@@ -8,8 +8,19 @@ import {
 } from "@/lib/supabase/server";
 
 const LoginSchema = z.object({
-  username: z.string().trim().min(1, "Username is required."),
-  password: z.string().min(1, "Password is required."),
+  username: z
+    .string()
+    .trim()
+    .min(3, "Username must be at least 3 characters.")
+    .max(30, "Username must be at most 30 characters.")
+    .regex(
+      /^[a-zA-Z0-9._-]+$/,
+      "Username can only contain letters, numbers, dots, underscores, or hyphens."
+    ),
+  password: z
+    .string()
+    .min(1, "Password is required.")
+    .max(128, "Password is too long."),
 });
 
 export async function POST(request: Request) {
@@ -36,37 +47,31 @@ export async function POST(request: Request) {
   const { username, password } = parsed.data;
   const lowerUsername = username.toLowerCase();
 
-  let resolvedEmail: string | null = null;
-
-  if (lowerUsername === "admin123") {
-    resolvedEmail = "admin123@rxreader.local";
-  } else {
-    if (!isServiceRoleConfigured()) {
-      return NextResponse.json(
-        { detail: "SUPABASE_SERVICE_ROLE_KEY is required for username login." },
-        { status: 503 }
-      );
-    }
-
-    const admin = await createStorageClient();
-    const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
-      page: 1,
-      perPage: 1000,
-    });
-
-    if (listErr) {
-      return NextResponse.json(
-        { detail: "Unable to verify username right now." },
-        { status: 500 }
-      );
-    }
-
-    const matchedUser = listData?.users?.find(
-      (u) =>
-        String(u.user_metadata?.username ?? "").toLowerCase() === lowerUsername
+  if (!isServiceRoleConfigured()) {
+    return NextResponse.json(
+      { detail: "SUPABASE_SERVICE_ROLE_KEY is required for username login." },
+      { status: 503 }
     );
-    resolvedEmail = matchedUser?.email ?? null;
   }
+
+  const admin = await createStorageClient();
+  const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
+    page: 1,
+    perPage: 1000,
+  });
+
+  if (listErr) {
+    return NextResponse.json(
+      { detail: "Unable to verify username right now." },
+      { status: 500 }
+    );
+  }
+
+  const matchedUser = listData?.users?.find(
+    (u) =>
+      String(u.user_metadata?.username ?? "").toLowerCase() === lowerUsername
+  );
+  const resolvedEmail = matchedUser?.email ?? null;
 
   if (!resolvedEmail) {
     return NextResponse.json(

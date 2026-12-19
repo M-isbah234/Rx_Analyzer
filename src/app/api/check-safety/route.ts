@@ -5,8 +5,8 @@ import { createClient, isServerSupabaseConfigured } from "@/lib/supabase/server"
 import { SAFETY_DISCLAIMER } from "@/lib/types";
 
 const SafetyCheckSchema = z.object({
-  medicines: z.array(z.string()).default([]),
-  allergies: z.array(z.string()).optional(),
+  medicines: z.array(z.string().trim().max(150)).max(50).default([]),
+  allergies: z.array(z.string().trim().max(120)).max(50).optional(),
 });
 
 export async function POST(request: Request) {

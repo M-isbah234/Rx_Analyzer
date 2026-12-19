@@ -3,7 +3,15 @@ import { z } from "zod";
 import { createClient, isServerSupabaseConfigured } from "@/lib/supabase/server";
 
 const CreateAllergySchema = z.object({
-  allergen: z.string().trim().min(1).max(120),
+  allergen: z
+    .string()
+    .trim()
+    .min(1, "Allergen is required.")
+    .max(120, "Allergen is too long.")
+    .regex(
+      /^[a-zA-Z0-9\s.,()/-]+$/,
+      "Allergen contains unsupported characters."
+    ),
 });
 
 export async function GET() {

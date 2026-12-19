@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { createClient, isServerSupabaseConfigured } from "@/lib/supabase/server";
+
+const UuidSchema = z.string().uuid();
 
 export async function DELETE(
   _request: Request,
@@ -13,6 +16,12 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
+  if (!UuidSchema.safeParse(id).success) {
+    return NextResponse.json(
+      { detail: "Invalid allergy ID." },
+      { status: 400 }
+    );
+  }
   const supabase = await createClient();
   const {
     data: { user },

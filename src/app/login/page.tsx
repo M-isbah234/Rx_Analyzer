@@ -80,6 +80,9 @@ export default function LoginPage() {
               id="username"
               type="text"
               required
+              minLength={3}
+              maxLength={30}
+              pattern="[a-zA-Z0-9._-]+"
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -134,11 +137,6 @@ export default function LoginPage() {
           >
             Sign up
           </Link>
-        </p>
-
-        <p className="rounded-xl bg-slate-50 px-3 py-2 text-center text-xs text-slate-500">
-          Testing login: <span className="font-mono font-semibold text-slate-700">admin123</span> /{" "}
-          <span className="font-mono font-semibold text-slate-700">123456</span>
         </p>
       </form>
 
