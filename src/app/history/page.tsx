@@ -79,9 +79,9 @@ function HistoryContent() {
     <div className="space-y-6">
       <SafetyBanner compact />
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             My Prescription History
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -92,7 +92,7 @@ function HistoryContent() {
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 sm:w-auto sm:py-2"
         >
           <Plus className="h-4 w-4" />
           Scan new prescription
@@ -101,8 +101,8 @@ function HistoryContent() {
 
       {/* Filter & search bar */}
       {items.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid w-full grid-cols-3 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
             {(["all", "flagged", "clear"] as FilterMode[]).map((mode) => (
               <button
                 key={mode}
