@@ -118,7 +118,7 @@ function ResultContent() {
     <div className="space-y-6">
       <SafetyBanner />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             href="/history"
@@ -127,7 +127,7 @@ function ResultContent() {
             <ArrowLeft className="h-3.5 w-3.5" />
             My History
           </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             Prescription Results
           </h1>
           <p className="text-xs text-slate-500">
@@ -137,24 +137,24 @@ function ResultContent() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
           <button
             type="button"
             onClick={() => setListenOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-100"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-100 sm:py-2"
           >
             <Volume2 className="h-4 w-4" />
             Listen (EN / اردو)
           </button>
           <Link
             href={`/listen/${prescription.id}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 sm:py-2"
           >
             Full Listen View
           </Link>
           <Link
             href={`/reminders/${prescription.id}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 sm:py-2"
           >
             <BellRing className="h-4 w-4" />
             Set Dose Reminders
@@ -278,7 +278,7 @@ function ResultContent() {
       {/* Main split grid: Image preview + medicine cards */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="sticky top-20 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-20">
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
               <span className="text-sm font-semibold text-slate-800">
                 Uploaded Prescription
