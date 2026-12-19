@@ -133,9 +133,10 @@ export async function extractPrescriptionFromImage(
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const base64Data = Buffer.from(imageBytes).toString("base64");
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model,
     contents: [
       { text: SYSTEM_PROMPT },
       {
